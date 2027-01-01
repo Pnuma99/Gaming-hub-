@@ -1,0 +1,47 @@
+/* Gaming gallery component; matches the existing dark hub visual language. */
+.hub-progress{display:grid;gap:5px;margin:6px 0 1px}
+.hub-progress progress{width:100%;height:6px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:#293246}
+.hub-progress progress::-webkit-progress-bar{background:#293246;border-radius:20px}
+.hub-progress progress::-webkit-progress-value{background:linear-gradient(90deg,#6dc7eb,#b4adff);border-radius:20px}
+.hub-progress progress::-moz-progress-bar{background:#6dc7eb;border-radius:20px}
+.hub-priority{color:#eac48b;font-weight:650}
+.gh-gallery{display:grid;gap:20px}
+.gh-gallery .gh-hero{position:relative;background:radial-gradient(ellipse at 98% 0,#385d7a50,transparent 58%),linear-gradient(135deg,#22293c,#171b26);border:1px solid #35445c;border-radius:20px;padding:24px;overflow:hidden;display:grid;gap:18px}
+.gh-hero h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.7px;line-height:1.15;overflow-wrap:anywhere}
+.gh-hero p{margin:0;color:var(--muted)}
+.gh-header{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.gh-avatar{width:56px;height:56px;border-radius:17px;background:#a9eaff;display:grid;place-items:center;color:#14212b;font-size:26px;font-weight:850;flex:none}
+.gh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gh-stat{background:#10162280;border:1px solid #ffffff12;border-radius:12px;padding:13px;min-width:0}
+.gh-stat strong{font-size:clamp(20px,4vw,27px);display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.gh-stat span{font-size:12px;line-height:1.2;color:var(--muted)}
+.gh-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gh-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;min-width:0;align-content:start}
+.gh-box h3,.gh-box p{margin:0}
+.gh-box p{color:var(--muted);font-size:13px}
+.gh-buttons{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.gh-buttons button,.gh-buttons .btn{font-size:13px;min-height:39px}
+.gh-flag{border-radius:7px;background:#18384a;color:var(--accent);padding:4px 8px;font-size:12px;justify-self:start}
+.gh-check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer}
+.gh-gallery input[type=text],.gh-gallery input[type=search]{width:100%}
+.gh-section{display:grid;gap:13px}
+.gh-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
+.gh-game{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.gh-cover{position:relative;display:grid;place-items:center;aspect-ratio:3/4;background:linear-gradient(140deg,#334b64,#18212e);overflow:hidden;padding:15px;text-align:center;overflow-wrap:anywhere;color:#d5e6f4;font-weight:700}
+.gh-cover img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.gh-game-info{padding:11px;display:grid;gap:6px;align-content:start;flex:1}
+.gh-game-info h3{font-size:14px;overflow-wrap:anywhere}
+.gh-game-info .btn{margin-top:5px;font-size:11px;min-height:32px;padding:6px}
+.gh-row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.gh-directory{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px}
+.gh-profile{display:flex;align-items:center;text-align:left;justify-content:flex-start;gap:12px;padding:15px;background:var(--panel);min-width:0}
+.gh-profile .gh-avatar{width:42px;height:42px;font-size:20px;border-radius:12px}
+.gh-profile-text{min-width:0;overflow-wrap:anywhere}
+.gh-profile-text small{display:block;color:var(--muted);font-weight:500}
+.gh-status{font-size:13px;color:var(--muted);min-height:18px;overflow-wrap:anywhere}
+.gh-status.is-error{color:var(--red)}
+.gh-platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.gh-platform{background:#10162280;border:1px solid var(--line);padding:11px;border-radius:10px;display:grid;gap:5px}
+.gh-platform small{color:var(--muted)}
+@media(max-width:720px){.gh-split{grid-template-columns:1fr}.gh-gallery .gh-hero{padding:17px}.gh-box{padding:14px}.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gh-stat{padding:10px}.gh-stat span{font-size:11px}.gh-stats{gap:6px}.gh-directory{grid-template-columns:1fr}}

@@ -10,3 +10,15 @@ Eine persönliche Gaming-Bibliothek mit lokaler Speicherung, Wunschliste, Entdec
 - Keine automatische Moderation und kein In-App-Chat. Gesuche werden 30 Tage angezeigt.
 - `supabase/schema.sql`: Social-Schema (bereits auf dem verbundenen Projekt angewendet).
 - `scripts/refresh-feeds.py`: Aggregation öffentlicher Feeds. Die geplante Github-Actions-Aktualisierung läuft alle drei Stunden, sofern sie aktiviert ist.
+
+
+## V0.1 – Gaming-Galerien
+
+- Fortschritt (optional, 0–100 %), Besitzart, Wunschpriorität sowie vorbereitete Provider-Felder. Alte lokale Daten werden weiterhin gelesen.
+- Neue Navigation **Galerien**: eigene Bibliothek als Profil, öffentliche Sammlungen suchen, gemeinsame Spiele erkennen und Galerie-Link kopieren.
+- Mit deinem bestehenden Konto optional ein **privates** Cloud-Backup erstellen, laden und entfernen. Laden ersetzt die lokale Sammlung erst nach Bestätigung. Sicherungslimits: max. 1.500 Spiele / 8 MiB.
+- Öffentliche Galerie wird ausschließlich per ausdrücklicher Veröffentlichung aktualisiert. Der Link funktioniert auch ohne Anmeldung. Wunschliste und Spielzeit/Fortschritt sind separat auswählbar. Keine privaten Notizen, Kaufdaten, extern hochgeladenen Cover oder E-Mail werden vom Frontend veröffentlicht.
+- Für PC-Wünsche ist ggf. ein Link zum Steam-Shop verfügbar; keine integrierte Geschenkabwicklung, keine Zahlungsdaten.
+- SQL-Migration: `supabase/gallery-v01.sql`. Private Backups sind RLS-geschützt; veröffentlichte Galerien sind öffentlich lesbar, nur durch den Eigentümer änderbar.
+- Steam-, PlayStation-, Xbox- und Nintendo-Importe sind noch nicht aktiv. Die Oberfläche zeigt den Planungsstand ehrlich an.
+- Öffentliche Anmeldung: Supabase-E-Mail-Bestätigung und SMTP-Konfiguration ggf. noch einzurichten.
