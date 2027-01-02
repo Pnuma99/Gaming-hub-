@@ -33,5 +33,5 @@ test('console imports cannot assign a Steam app id; invalid data rejected',()=>{
 test('stats exclude wishlists, year only counts logged hours and explicit completion',()=>{
  const rows=[{...old,hours:1000,favorite:true,achievementUnlocked:7,achievementTotal:10,completedOn:'2027-01-01',created:new Date(2027,0,1).getTime(),history:[{date:'2027-01-01',hours:3},{date:'2026-01-01',hours:100}]},{...old,id:'want',collection:'wishlist',hours:100,completedOn:'2027-01-01'}];
  const r=api.summarize(rows,2027);assert.equal(r.owned,1);assert.equal(r.wanted,1);assert.equal(r.hours,1000);assert.equal(r.yearHours,3);assert.equal(r.yearAdded,1);assert.equal(r.yearCompleted,1);assert.equal(r.unlocked,7);assert.equal(r.achievements,10);
- assert.deepEqual(json(api.metadata({achievementTotal:5,achievementUnlocked:80,favorite:true,history:[]})),{favorite:true,achievementTotal:5,achievementUnlocked:5,completedOn:'',history:[]});
+ assert.deepEqual(json(api.metadata({achievementTotal:5,achievementUnlocked:80,favorite:true,history:[]})),{hoursPrecision:'exact',favorite:true,achievementTotal:5,achievementUnlocked:5,completedOn:'',history:[]});
 });

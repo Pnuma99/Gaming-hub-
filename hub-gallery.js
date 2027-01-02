@@ -21,7 +21,7 @@
       return {
         title,platform:txt(g.platform,60),collection:wanted?'wishlist':'library',
         status:wanted?'':Object.hasOwn(statusLabels,g.status)?g.status:'backlog',
-        hours:!wanted&&includeStats&&g.hours!=null?count(g.hours):null,progress:!wanted&&includeStats?progress(g.progress):null,
+        hours:!wanted&&includeStats&&g.hours!=null&&g.hoursPrecision!=='unknown'?count(g.hours):null,hoursPrecision:!wanted&&includeStats&&['minimum','estimated','unknown'].includes(g.hoursPrecision)?g.hoursPrecision:'exact',progress:!wanted&&includeStats?progress(g.progress):null,
         priority:wanted&&['high','normal','low'].includes(g.priority)?g.priority:'normal',steamId:sid,
       };
     }).filter(g=>g.title);
@@ -58,7 +58,7 @@
     function hero(name,rows,updated=null){
       const x=el('section','gh-hero');const h=el('div','gh-header'),copy=el('div');copy.append(el('h2','',name),el('p','',updated?'Aktualisiert am '+stamp(updated):'Deine Gaming-Sammlung'));h.append(avatar(name),copy);x.append(h);
       const owned=rows.filter(g=>g.collection!=='wishlist'),wants=rows.length-owned.length,hasStats=owned.some(g=>g.hours!=null);
-      const stats=el('div','gh-stats');stats.append(stat(fmt.format(owned.length),'Spiele'),stat(hasStats?fmt.format(owned.reduce((n,g)=>n+count(g.hours),0))+' h':'–','Spielzeit'),stat(fmt.format(wants),'Wünsche'));x.append(stats);return x;
+      const stats=el('div','gh-stats');stats.append(stat(fmt.format(owned.length),'Spiele'),stat(hasStats?(owned.some(g=>['minimum','estimated','unknown'].includes(g.hoursPrecision))?'≈ ':'')+fmt.format(owned.reduce((n,g)=>n+count(g.hours),0))+' h':'–','Spielzeit'),stat(fmt.format(wants),'Wünsche'));x.append(stats);return x;
     }
     function gameTile(g,readOnly){
       const c=el('article','gh-game'),cover=el('div','gh-cover',txt(g.title));const id=steam(g.steamId);const src=readOnly?(id?steamCover(id):''):g.cover|| (id?steamCover(id):'');
@@ -69,7 +69,7 @@
         if(readOnly&&platformKey(g.platform)==='pc')body.append(aLink('Im Steam-Shop ansehen',id?'https://store.steampowered.com/app/'+id+'/':'https://store.steampowered.com/search/?term='+encodeURIComponent(g.title)));
       }else{
         body.append(el('span','status '+(Object.hasOwn(statusLabels,g.status)?g.status:''),statusLabels[g.status]||'Status offen'));
-        if(g.hours!=null)body.append(el('div','plus-muted',fmt.format(count(g.hours))+' Std.'));
+        if(g.hours!=null&&g.hoursPrecision!=='unknown')body.append(el('div','plus-muted',(g.hoursPrecision==='minimum'?'mind. ':g.hoursPrecision==='estimated'?'ca. ':'')+fmt.format(count(g.hours))+' Std.'));
         if(progress(g.progress)!==null){const p=el('div','hub-progress');p.append(el('span','plus-muted',progress(g.progress)+' %'));const bar=el('progress');bar.max=100;bar.value=progress(g.progress);bar.setAttribute('aria-label','Spielfortschritt');p.append(bar);body.append(p);}
         if(readOnly&&localGames().some(x=>x.collection!=='wishlist'&&norm(x.title)===norm(g.title)))body.append(flag('Auch in deiner Bibliothek'));
       }c.append(body);return c;
@@ -188,7 +188,7 @@
     }
     function sources(){
       const p=box('Gaming-Konten','Spiele über den Bereich Import hinzufügen. Automatische Kontoverknüpfungen sind noch nicht aktiv.');
-      const grid=el('div','gh-platforms');for(const [name,desc] of [['Steam','API-Abruf + Dateiimport'],['PlayStation','Dateiimport'],['Xbox','Dateiimport'],['Nintendo','Dateiimport']]){const x=el('div','gh-platform');x.append(el('strong','',name),el('small','',desc));grid.append(x);}p.append(grid);return p;
+      const grid=el('div','gh-platforms');for(const [name,desc] of [['Steam','API-Abruf + Dateiimport'],['PlayStation','Dateiimport'],['Xbox','Dateiimport'],['Nintendo','Screenshot- und Dateiimport']]){const x=el('div','gh-platform');x.append(el('strong','',name),el('small','',desc));grid.append(x);}p.append(grid);return p;
     }
     function render(){
       if(!root||!ctx.isActive())return;
