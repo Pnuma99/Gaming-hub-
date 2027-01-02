@@ -187,8 +187,8 @@
       return section;
     }
     function sources(){
-      const p=box('Gaming-Konten','Die Oberfläche und das Datenmodell sind vorbereitet. Es ist noch kein Provider verbunden; aktuelle Spielzeiten werden manuell erfasst.');
-      const grid=el('div','gh-platforms');for(const [name,desc] of [['Steam','Als Nächstes geplant'],['PlayStation','Zugang wird geprüft'],['Xbox','Zugang wird geprüft'],['Nintendo','Zugang wird geprüft']]){const x=el('div','gh-platform');x.append(el('strong','',name),el('small','',desc));grid.append(x);}p.append(grid);return p;
+      const p=box('Gaming-Konten','Spiele über den Bereich Import hinzufügen. Automatische Kontoverknüpfungen sind noch nicht aktiv.');
+      const grid=el('div','gh-platforms');for(const [name,desc] of [['Steam','API-Abruf + Dateiimport'],['PlayStation','Dateiimport'],['Xbox','Dateiimport'],['Nintendo','Dateiimport']]){const x=el('div','gh-platform');x.append(el('strong','',name),el('small','',desc));grid.append(x);}p.append(grid);return p;
     }
     function render(){
       if(!root||!ctx.isActive())return;
